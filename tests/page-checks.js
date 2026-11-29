@@ -47,7 +47,7 @@ check(2, 'mobile-menu', () => {
 // ---- Task 3: hero
 check(3, 'hero-ctas', () => !!($('#hero a[href="#projects"]') && $('#hero a[href^="https://wa.me/"]')) || 'missing hero CTAs');
 check(3, 'hero-quick-links', () => { const h = $$('#hero .hero-links a').map((a) => a.getAttribute('href')); return (h.some((x) => x.includes('CV_')) && h.some((x) => x.includes('github.com/ululbiasaajaa')) && h.some((x) => x === 'mailto:sfarmlul@gmail.com')) || 'quick links: ' + h.join('|'); });
-check(3, 'hero-stats-exact', () => { const s = $$('#hero .hero-stat-num').map((e) => e.textContent.trim()).join('|'); return s === '12|25 ribu+|40' || 'stats: ' + s; });
+check(3, 'hero-stats-exact', () => { const s = $$('#hero .hero-stat-num').map((e) => e.textContent.trim()).join('|'); return s === '13|25 ribu+|40' || 'stats: ' + s; });
 check(3, 'no-fluff-stats', () => !/Bulan Belajar|Problem Solving/i.test(document.body.innerText) || 'fluff stats present');
 check(3, 'tagline-once', () => (document.body.innerText.match(/from molecules to meaningful code/gi) || []).length === 1 || 'tagline count != 1');
 check(3, 'giant-type', () => { const g = $('.hero-giant'); if (!g) return 'no .hero-giant'; const fs = parseFloat(getComputedStyle(g).fontSize); const r = g.getBoundingClientRect(); return (fs >= 80 && r.right <= innerWidth + 1 && r.left >= -1) || `font ${fs}px, rect ${Math.round(r.left)}..${Math.round(r.right)} of ${innerWidth}`; });

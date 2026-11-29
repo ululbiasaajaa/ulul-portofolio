@@ -107,7 +107,7 @@
                                 <img src="project10.webp" width="1094" height="561" alt="">
                                 <img src="project8.webp" width="1280" height="686" alt="">
                             </span>
-                            <span><span class="hero-stat-num">12</span> proyek dirilis</span>
+                            <span><span class="hero-stat-num">13</span> proyek dirilis</span>
                         </p>
                         <div class="hero-cards">
                             <a class="stat-card" href="#case-pharmacy3d">
@@ -320,11 +320,16 @@
                 <div class="sec-head split">
                     <div>
                         <p class="label"><span class="no">02</span> Proyek lainnya</p>
-                        <h2 class="display h-lg" style="margin-top: 1.2rem;">Dan delapan <em>lagi</em></h2>
+                        <h2 class="display h-lg" style="margin-top: 1.2rem;">Dan sembilan <em>lagi</em></h2>
                     </div>
                     <p class="lead">Dari aplikasi sekolah sampai bot Telegram. Klik baris untuk melihat detail dan tautan uji coba.</p>
                 </div>
                 <ul class="project-list">
+                    <li><button type="button" class="project-row" data-modal="modalPosWarung">
+                        <span class="name">POS Warung</span>
+                        <span class="meta">PWA · Firebase, JavaScript · kasir, menu QR, kartu stempel</span>
+                        <svg class="go" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+                    </button></li>
                     <li><button type="button" class="project-row" data-modal="modalSchoolCom">
                         <span class="name">SchoolCom MVP</span>
                         <span class="meta">Mobile &amp; web · Expo, Firebase, RBAC · 3 role, 40 modul</span>
@@ -452,6 +457,34 @@
         </section>
 
         <!-- ===== Detail proyek lainnya (modal) ===== -->
+        <div id="modalPosWarung" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalPosWarung-title">
+            <div class="modal-card">
+                <button type="button" class="modal-close" onclick="closeModal('modalPosWarung')" aria-label="Tutup detail"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+                <p class="modal-tag">PWA · Kasir &amp; pemesanan warung</p>
+                <h3 id="modalPosWarung-title" class="modal-title">POS Warung — Kasir, Menu QR &amp; Kartu Stempel</h3>
+                <div class="modal-shot"><img src="project11.webp" width="1080" height="1080" loading="lazy" alt="Tampilan POS Warung: menu pelanggan, dashboard kasir, dan laporan harian di layar HP"></div>
+                <p class="modal-text">Aplikasi kasir untuk warung dan UMKM kuliner yang bisa dipasang sendiri tanpa langganan bulanan. Pelanggan memindai QR di meja, memilih menu, dan pesanan langsung masuk ke dashboard kasir secara real-time. Dibangun dengan JavaScript, Firebase, dan bisa dipasang di HP sebagai PWA.</p>
+                <h4 class="modal-sub">Fitur utama</h4>
+                <ul class="feature-list">
+                    <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Menu QR per meja:</b> pelanggan memesan dari HP sendiri, lengkap dengan catatan per item, foto menu, dan pantauan status pesanan.</span></li>
+                    <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Dashboard kasir real-time:</b> notifikasi bunyi untuk pesanan baru, pembayaran tunai (hitung kembalian), QRIS, dan transfer, serta pencatatan pesanan langsung.</span></li>
+                    <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Kartu stempel:</b> program loyalitas berbasis nomor WhatsApp, dengan aturan yang dijaga di sisi server lewat Firestore Rules.</span></li>
+                    <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Laporan &amp; struk:</b> laporan harian dengan rincian per cara bayar, menu terlaris, dan unduh CSV, plus struk lewat WhatsApp atau printer thermal.</span></li>
+                </ul>
+                <h4 class="modal-sub">Stack &amp; keputusan teknis</h4>
+                <div class="chips"><span class="chip">JavaScript</span><span class="chip">Firebase Auth</span><span class="chip">Firestore</span><span class="chip">Firebase Hosting</span><span class="chip">esbuild</span><span class="chip">PWA</span></div>
+                <ul class="feature-list">
+                    <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Firestore Security Rules membatasi akses: hanya akun kasir yang bisa membaca data pelanggan dan riwayat stempel.</span></li>
+                    <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Perubahan kasir disimpan di HP saat sinyal putus, lalu dikirim otomatis begitu tersambung.</span></li>
+                    <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Logika harga, pajak, struk, dan loyalitas dipisah ke modul murni yang diuji dengan tes otomatis.</span></li>
+                </ul>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-ghost btn-sm" onclick="closeModal('modalPosWarung')">Tutup</button>
+                    <a href="https://pos-warung-lul.web.app/demo/" target="_blank" rel="noopener noreferrer" class="btn btn-dark btn-sm">Coba demo <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+                </div>
+            </div>
+        </div>
+
         <div id="modalSchoolCom" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalSchoolCom-title">
             <div class="modal-card">
                 <button type="button" class="modal-close" onclick="closeModal('modalSchoolCom')" aria-label="Tutup detail"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
