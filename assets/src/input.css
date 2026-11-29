@@ -371,3 +371,16 @@ html.js-intro .hero.is-fallback .hero-video { opacity: 0; }
 
 .case-head .stack { margin-top: .75rem; }
 .stat-card { text-align: left; width: 100%; cursor: pointer; }
+
+/* Hero: lencana status, chip stack, tipografi lebih besar di layar lebar */
+.hero-status { display: flex; width: fit-content; align-items: center; gap: .55rem; margin-bottom: 1.1rem; padding: .45rem .85rem; border-radius: 9999px; background: rgba(255, 255, 255, .5); font-family: var(--mono); font-size: 12px; letter-spacing: .08em; color: var(--ink-2); }
+.hero-status::before { content: ""; width: 7px; height: 7px; border-radius: 9999px; background: #4f9a4a; box-shadow: 0 0 0 3px rgba(79, 154, 74, .18); }
+.hero-stack { margin-top: 1.4rem; }
+.hero-stack .chip { background: rgba(255, 255, 255, .5); color: var(--ink-2); }
+@container hb (min-width: 68rem) {
+  .hero-grid { grid-template-columns: minmax(0, 42rem) minmax(19rem, 22rem); }
+  .hero h1 { font-size: clamp(5rem, 5.6vw, 6.75rem); }
+  .hero .lead { max-width: 36rem; font-size: 1.2rem; }
+  .hero-eyebrow { font-size: 13px; }
+  .hero-links { font-size: 14px; }
+}

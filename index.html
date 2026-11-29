@@ -86,6 +86,7 @@
             <div class="hero-body">
                 <div class="hero-grid">
                     <div class="hero-copy">
+                        <p class="hero-status" data-in style="--i:0">Terbuka untuk proyek freelance</p>
                         <p class="label hero-eyebrow" data-in style="--i:0">Farmasi × Software</p>
                         <h1 id="hero-title" data-in style="--i:1"><span class="sr-only">Muhammad Ulul Albab — </span>Meracik resep, <em>meracik kode.</em></h1>
                         <p class="lead" data-in style="--i:2">Saya Muhammad Ulul Albab, mahasiswa farmasi yang membangun web, aplikasi, AI, dan game. Saya merancang tampilannya, membangun sistem di baliknya, lalu meluncurkannya.</p>
@@ -98,6 +99,7 @@
                             <a href="https://github.com/ululbiasaajaa" target="_blank" rel="noopener noreferrer">GitHub</a>
                             <a href="mailto:sfarmlul@gmail.com">sfarmlul@gmail.com</a>
                         </div>
+                        <div class="chips hero-stack" data-in style="--i:5" aria-label="Teknologi yang saya pakai"><span class="chip">React</span><span class="chip">Firebase</span><span class="chip">Laravel</span><span class="chip">n8n</span><span class="chip">Roblox</span></div>
                     </div>
 
                     <div class="hero-side" data-in style="--i:6">
@@ -107,7 +109,7 @@
                                 <img src="project10.webp" width="1094" height="561" alt="">
                                 <img src="project8.webp" width="1280" height="686" alt="">
                             </span>
-                            <span><span class="hero-stat-num">13</span> proyek dirilis</span>
+                            <span><span class="hero-stat-num">14</span> proyek dirilis</span>
                         </p>
                         <div class="hero-cards">
                             <a class="stat-card" href="#case-pharmacy3d">
@@ -320,11 +322,16 @@
                 <div class="sec-head split">
                     <div>
                         <p class="label"><span class="no">02</span> Proyek lainnya</p>
-                        <h2 class="display h-lg" style="margin-top: 1.2rem;">Dan sembilan <em>lagi</em></h2>
+                        <h2 class="display h-lg" style="margin-top: 1.2rem;">Dan sepuluh <em>lagi</em></h2>
                     </div>
                     <p class="lead">Dari aplikasi sekolah sampai bot Telegram. Klik baris untuk melihat detail dan tautan uji coba.</p>
                 </div>
                 <ul class="project-list">
+                    <li><button type="button" class="project-row" data-modal="modalClipGaskeun">
+                        <span class="name">ClipGaskeun<span class="tag-soft">Open source</span></span>
+                        <span class="meta">Tool CLI · Python, ffmpeg, Whisper · video panjang jadi Shorts</span>
+                        <svg class="go" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+                    </button></li>
                     <li><button type="button" class="project-row" data-modal="modalPosWarung">
                         <span class="name">POS Warung</span>
                         <span class="meta">PWA · Firebase, JavaScript · kasir, menu QR, kartu stempel</span>
@@ -457,6 +464,32 @@
         </section>
 
         <!-- ===== Detail proyek lainnya (modal) ===== -->
+        <div id="modalClipGaskeun" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalClipGaskeun-title">
+            <div class="modal-card">
+                <button type="button" class="modal-close" onclick="closeModal('modalClipGaskeun')" aria-label="Tutup detail"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+                <p class="modal-tag">Tool CLI · Open source</p>
+                <h3 id="modalClipGaskeun-title" class="modal-title">ClipGaskeun — Video Panjang Jadi Shorts</h3>
+                <p class="modal-text">Alat baris perintah untuk memotong video panjang seperti stream dan podcast menjadi Shorts vertikal 9:16 dengan latar blur, subtitle otomatis, dan watermark opsional. Berjalan lokal di laptop, gratis, tanpa API berbayar, dan kodenya terbuka di GitHub dengan lisensi MIT.</p>
+                <h4 class="modal-sub">Fitur utama</h4>
+                <ul class="feature-list">
+                    <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Satu perintah, jadi Shorts:</b> memproses file di komputer atau langsung dari link YouTube, dengan potongan waktu yang bisa digabung.</span></li>
+                    <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Mode <code>--auto</code>:</b> mencari momen menarik otomatis dari data &quot;Most Replayed&quot; YouTube atau lonjakan suara.</span></li>
+                    <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Tata letak stream:</b> split, picture-in-picture, wajah penuh, atau game penuh untuk video dengan kotak webcam.</span></li>
+                    <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Subtitle otomatis:</b> beberapa preset (tiktok, podcast, gaming), pilihan font, warna, posisi, dan deteksi bahasa.</span></li>
+                </ul>
+                <h4 class="modal-sub">Stack &amp; distribusi</h4>
+                <div class="chips"><span class="chip">Python</span><span class="chip">ffmpeg</span><span class="chip">faster-whisper</span><span class="chip">yt-dlp</span><span class="chip">rich</span></div>
+                <ul class="feature-list" style="margin-top: 1rem;">
+                    <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Bisa dipasang lewat pipx di semua sistem, atau sebagai paket <code>.exe</code> untuk Windows tanpa perlu Python.</span></li>
+                    <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Perintah <code>clipgaskeun --cek</code> memeriksa kelengkapan dependensi sebelum dipakai.</span></li>
+                </ul>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-ghost btn-sm" onclick="closeModal('modalClipGaskeun')">Tutup</button>
+                    <a href="https://github.com/ululbiasaajaa/clipgaskeun" target="_blank" rel="noopener noreferrer" class="btn btn-dark btn-sm">Lihat di GitHub <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+                </div>
+            </div>
+        </div>
+
         <div id="modalPosWarung" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalPosWarung-title">
             <div class="modal-card">
                 <button type="button" class="modal-close" onclick="closeModal('modalPosWarung')" aria-label="Tutup detail"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
