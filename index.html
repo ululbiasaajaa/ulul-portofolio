@@ -796,6 +796,165 @@
             });
         });
     </script>
+
+    <!-- WebMCP: tool read-only untuk agen AI di browser. Data diambil dari isi halaman ini, jadi otomatis ikut ter-update.
+         Progressive enhancement: kalau browser belum mendukung WebMCP, blok ini tidak melakukan apa-apa. -->
+    <script>
+        (function () {
+            var mc = document.modelContext || navigator.modelContext;
+            if (!mc || typeof mc.registerTool !== 'function') return;
+
+            var each = function (list, fn) { return Array.prototype.map.call(list, fn); };
+            function txt(el) { return el ? el.textContent.replace(/\s+/g, ' ').trim() : ''; }
+            function chipsOf(root) { return root ? each(root.querySelectorAll('.chip'), function (c) { return txt(c); }) : []; }
+            function linksOf(root) {
+                if (!root) return [];
+                return each(root.querySelectorAll('a[href]'), function (a) {
+                    var u; try { u = new URL(a.getAttribute('href'), location.href).href; } catch (e) { u = a.getAttribute('href'); }
+                    return { label: txt(a), url: u };
+                }).filter(function (l) { return /^(https?:|mailto:)/.test(l.url); });
+            }
+            function reply(data) { return { content: [{ type: 'text', text: JSON.stringify(data, null, 2) }] }; }
+            function fail(msg) { return { isError: true, content: [{ type: 'text', text: msg }] }; }
+
+            /* Ubah blok "judul h4 + isi" jadi [{heading, content[]}] */
+            function sections(root) {
+                if (!root) return [];
+                return each(root.querySelectorAll('h4'), function (h) {
+                    var parts = [], n = h.nextElementSibling;
+                    while (n && n.tagName !== 'H4' && !n.querySelector('h4') && !n.classList.contains('modal-actions')) {
+                        if (n.tagName === 'UL') each(n.children, function (li) { parts.push(txt(li)); });
+                        else if (n.querySelector('.chip')) parts.push(chipsOf(n).join(', '));
+                        else parts.push(txt(n));
+                        n = n.nextElementSibling;
+                    }
+                    return { heading: txt(h), content: parts };
+                });
+            }
+
+            function featured() {
+                return each(document.querySelectorAll('.case[data-project]'), function (c) {
+                    return {
+                        id: c.dataset.project, featured: true,
+                        name: txt(c.querySelector('.case-title')), kind: txt(c.querySelector('.case-kind')),
+                        summary: txt(c.querySelector('.case-summary')),
+                        stack: chipsOf(c.querySelector('.stack')), links: linksOf(c.querySelector('.case-links')),
+                        el: c
+                    };
+                });
+            }
+            function others() {
+                return each(document.querySelectorAll('.project-row[data-modal]'), function (b) {
+                    var n = b.querySelector('.name').cloneNode(true), tag = n.querySelector('.tag-soft'), note = '';
+                    if (tag) { note = txt(tag); tag.remove(); }
+                    return { id: b.dataset.modal, featured: false, name: txt(n), note: note, summary: txt(b.querySelector('.meta')) };
+                });
+            }
+            function strip(p) { var o = {}; Object.keys(p).forEach(function (k) { if (k !== 'el') o[k] = p[k]; }); return o; }
+            function find(q) {
+                q = String(q || '').toLowerCase().trim(); if (!q) return null;
+                var all = featured().concat(others());
+                var exact = all.filter(function (p) { return p.id.toLowerCase() === q || p.name.toLowerCase() === q; })[0];
+                return exact || all.filter(function (p) { return p.name.toLowerCase().indexOf(q) > -1 || p.id.toLowerCase().indexOf(q) > -1; })[0] || null;
+            }
+
+            var none = { type: 'object', properties: {} };
+            var byProject = {
+                type: 'object',
+                properties: { project: { type: 'string', description: 'Id atau nama proyek, mis. "pharmacy3d", "scentdna", "POS Warung", "SchoolCom". Ambil dari list-projects.' } },
+                required: ['project']
+            };
+            var tools = [
+                {
+                    name: 'get-profile',
+                    description: 'Ringkasan profil Muhammad Ulul Albab: mahasiswa farmasi yang membangun web, aplikasi, AI, dan game. Berisi pengantar, teknologi utama, dan bagian "kenapa farmasi".',
+                    inputSchema: none,
+                    annotations: { readOnlyHint: true },
+                    execute: function () {
+                        return reply({
+                            name: 'Muhammad Ulul Albab',
+                            headline: txt(document.querySelector('#hero .hero-eyebrow')),
+                            intro: txt(document.querySelector('#hero .lead')),
+                            mainStack: chipsOf(document.querySelector('#hero .hero-stack')),
+                            focus: txt(document.querySelector('#hero .hero-etiket-slim-focus')),
+                            whyPharmacy: [txt(document.querySelector('#about h2')), txt(document.querySelector('#about .statement')), txt(document.querySelector('#about .lead'))].filter(Boolean).join(' '),
+                            skills: each(document.querySelectorAll('#about .skill-group'), function (g) { return { area: txt(g.querySelector('h3')), tools: chipsOf(g) }; })
+                        });
+                    }
+                },
+                {
+                    name: 'list-projects',
+                    description: 'Daftar semua proyek di portofolio: proyek unggulan (dengan stack dan tautan) dan proyek lainnya. Pakai id/nama dari sini untuk get-project-details atau show-project.',
+                    inputSchema: none,
+                    annotations: { readOnlyHint: true },
+                    execute: function () { return reply({ featured: featured().map(strip), more: others() }); }
+                },
+                {
+                    name: 'get-project-details',
+                    description: 'Detail lengkap satu proyek: masalah, fitur, keputusan teknis, stack, dan tautan demo/GitHub.',
+                    inputSchema: byProject,
+                    annotations: { readOnlyHint: true },
+                    execute: function (args) {
+                        var p = find(args && args.project);
+                        if (!p) return fail('Proyek tidak ditemukan. Panggil list-projects untuk melihat id dan nama yang valid.');
+                        if (p.featured) {
+                            return reply({ id: p.id, name: p.name, kind: p.kind, summary: p.summary, stack: p.stack, links: p.links, details: sections(p.el.querySelector('.case-body')) });
+                        }
+                        var m = document.getElementById(p.id), card = m && m.querySelector('.modal-card');
+                        if (!card) return fail('Detail proyek ini tidak tersedia di halaman.');
+                        return reply({
+                            id: p.id, name: p.name, note: p.note, kind: txt(card.querySelector('.modal-tag')), summary: p.summary,
+                            description: each(card.querySelectorAll('.modal-text'), txt).join('\n'),
+                            details: sections(card), links: linksOf(card.querySelector('.modal-actions'))
+                        });
+                    }
+                },
+                {
+                    name: 'show-project',
+                    description: 'Tampilkan proyek di layar pengunjung: membuka jendela detail (proyek lainnya) atau menggulir ke studi kasus (proyek unggulan). Hanya mengubah tampilan, tidak mengubah data.',
+                    inputSchema: byProject,
+                    execute: function (args) {
+                        var p = find(args && args.project);
+                        if (!p) return fail('Proyek tidak ditemukan. Panggil list-projects untuk melihat id dan nama yang valid.');
+                        if (p.featured) { p.el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+                        else if (typeof openModal === 'function') { openModal(p.id); }
+                        return reply({ shown: p.name });
+                    }
+                },
+                {
+                    name: 'get-services',
+                    description: 'Layanan freelance yang ditawarkan beserta alur kerjanya (brief, prototipe, build, rilis).',
+                    inputSchema: none,
+                    annotations: { readOnlyHint: true },
+                    execute: function () {
+                        return reply({
+                            availability: txt(document.querySelector('#hero .hero-status')),
+                            services: each(document.querySelectorAll('#services .service'), function (s) { return { name: txt(s.querySelector('h3')), description: txt(s.querySelector('p')) }; }),
+                            process: each(document.querySelectorAll('#services .process li'), function (li) {
+                                var step = txt(li.querySelector('b'));
+                                return step + ': ' + txt(li).slice(step.length).trim();
+                            })
+                        });
+                    }
+                },
+                {
+                    name: 'get-contact-info',
+                    description: 'Cara menghubungi Ulul: email, GitHub, WhatsApp, dan unduhan CV. Hanya mengembalikan tautan; tidak mengirim pesan apa pun.',
+                    inputSchema: none,
+                    annotations: { readOnlyHint: true },
+                    execute: function () {
+                        var info = {}, dl = document.querySelector('#contact .etiket dl');
+                        if (dl) each(dl.querySelectorAll('dt'), function (dt) { info[txt(dt)] = txt(dt.nextElementSibling); });
+                        return reply({ availability: txt(document.querySelector('#contact .badge-ok')), details: info, links: linksOf(document.querySelector('#contact .contact-grid')) });
+                    }
+                }
+            ];
+
+            tools.forEach(function (t) {
+                try { mc.registerTool(t); } catch (e) { console.warn('[WebMCP] gagal mendaftarkan', t.name, e); }
+            });
+        })();
+    </script>
 </body>
 
 </html>
